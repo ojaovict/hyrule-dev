@@ -1,4 +1,3 @@
-# hyrule-dev
 🗡️ Hyrule Dev — Missão 1: O Grande Planalto
 Versão: v0.1 — O Despertar
 
