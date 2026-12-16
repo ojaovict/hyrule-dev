@@ -1,122 +1,94 @@
-# hyrule-dev
-🗡️ Hyrule Dev — Missão 1: O Grande Planalto
-Versão: v0.1 — O Despertar
+# 🗡️ Hyrule Dev — Jornada de Programação
 
-📖 Sobre o projeto
-O Hyrule Dev é um projeto de aprendizado de programação inspirado no universo de The Legend of Zelda.
+**Versão:** v0.2 — O Compêndio Sheikah
 
-Na primeira missão, O Grande Planalto, desenvolvi um pequeno sistema em Python para representar o personagem Link, gerenciar seu inventário, recuperar corações e preparar receitas utilizando ingredientes.
+## 📖 Sobre o projeto
 
-O objetivo é praticar os fundamentos da linguagem Python por meio de um projeto prático.
+O **Hyrule Dev** é um projeto de aprendizado de programação inspirado no universo de *The Legend of Zelda: Breath of the Wild*. O objetivo é praticar diferentes tecnologias e fundamentos de desenvolvimento por meio de missões práticas e temáticas.
 
-🎯 Conceitos estudados
-Variáveis
-Listas
-Dicionários
-Condicionais (if/else)
-Funções (def)
-Exibição de informações (print)
-Tuplas
-Manipulação de listas e dicionários
-⚔️ Funcionalidades
-Cadastro das informações do Link.
-Gerenciamento de itens do inventário.
-Consumo de alimentos para recuperar corações.
-Verificação da existência de itens.
-Combinação de ingredientes para preparar receitas.
-Identificação de combinações desconhecidas como “Comida Duvidosa”.
-💻 Tecnologias utilizadas
-Python 3
-Visual Studio Code
-Git e GitHub
-▶️ Como executar
-Tenha o Python 3 instalado.
-Clone o repositório:
-Entre na pasta do projeto:
-Execute o programa:
-python missao1_python.py
-📂 Estrutura do projeto
+---
+
+## ⚔️ Missão 1: O Grande Planalto (Python)
+
+Na primeira missão, desenvolvi um pequeno sistema em Python para representar o personagem Link, gerenciar seu inventário, recuperar corações e preparar receitas utilizando ingredientes.
+
+### 🎯 Conceitos estudados
+* Variáveis e tipos básicos
+* Listas e Tuplas
+* Dicionários (criação e manipulação)
+* Estruturas condicionais (`if`/`else`)
+* Funções (`def`)
+* Entrada e saída de dados (`print`)
+
+### ✨ Funcionalidades
+* Cadastro das informações do Link.
+* Gerenciamento de itens do inventário.
+* Consumo de alimentos para recuperar corações.
+* Verificação da existência de itens antes de usá-los.
+* Combinação de ingredientes para preparar receitas.
+* Identificação de combinações desconhecidas como **“Comida Duvidosa”**.
+
+---
+
+## 🗄️ Missão 2: Compêndio Sheikah (SQLite com Python)
+
+Na segunda missão, desenvolvi um banco de dados utilizando SQLite e Python para organizar informações sobre itens e santuários encontrados no jogo, aplicando conceitos de criação de tabelas, inserção, consulta e contagem de registros.
+
+### 🎯 Conceitos e comandos SQL aplicados
+* Criação e conexão de banco de dados (`compendio.db`) com `sqlite3`.
+* Estruturação de tabelas (`CREATE TABLE`).
+* Inserção em lote com `executemany()`.
+* Seleção e filtragem de registros (`SELECT` e `WHERE`).
+* Contagem de registros concluídos (`COUNT(*)`).
+
+### 📊 Estrutura do Banco de Dados
+* **Tabela `itens`:** armazena 10 itens (equipamentos, materiais e monstros) com os campos `id`, `nome`, `categoria`, `regiao` e `descricao`.
+* **Tabela `santuarios`:** armazena 4 santuários da região de *Great Plateau* com os campos `id`, `nome`, `regiao` e `concluido`.
+
+---
+
+## 💻 Tecnologias utilizadas
+
+* Python 3
+* SQLite3 & SQL
+* Visual Studio Code
+* Git e GitHub
+
+## ▶️ Como executar
+
+1. Certifique-se de ter o **Python 3** instalado em sua máquina.
+2. Clone o repositório:
+   ```bash
+   git clone https://github.com
+   ```
+3. Entre na pasta do projeto:
+   ```bash
+   cd hyrule-dev
+   ```
+4. Execute os scripts das missões:
+   ```bash
+   python missao1_python.py
+   ```
+
+## 📂 Estrutura do projeto
+
+```text
 hyrule-dev/
 │
 ├── missao1_python.py
+├── missao2_sqlite.py
+├── compendio.db
 └── README.md
-🚀 Próximos passos
-Aprimorar o sistema de inventário.
-Desenvolver novas receitas.
-Avançar para a Missão 2: Compêndio Sheikah (Banco de Dados).
-“Toda grande jornada começa com o primeiro passo.”
+```
 
-Projeto desenvolvido como parte da minha jornada de aprendizado em programação
-Missão 2 — Banco de Dados SQLite com Python
+## 🚀 Próximos passos
 
-Objetivo
+* [x] **Missão 1:** Fundamentos de Python (O Grande Planalto).
+* [x] **Missão 2:** Persistência de dados com SQLite (Compêndio Sheikah).
+* [ ] Aprimorar o sistema de inventário (limite de slots ou integração direta com o banco de dados).
+* [ ] Avançar para a **Missão 3**.
 
-Desenvolver um banco de dados utilizando SQLite e Python, aplicando conceitos de criação de tabelas, inserção, consulta e contagem de registros.
+---
 
-O projeto utiliza o universo de The Legend of Zelda: Breath of the Wild (BOTW) como tema para organizar informações sobre itens e santuários encontrados no jogo.
-
-Tecnologias utilizadas
-
-* Python
-* SQLite3
-* SQL
-
-Desenvolvimento
-
-1. Criação do banco de dados
-
-Foi criado o banco de dados compendio.db utilizando a biblioteca sqlite3 do Python.
-
-2. Criação das tabelas
-
-Foram criadas duas tabelas:
-
-Tabela: itens
-
-Armazena informações sobre os itens do jogo, contendo:
-
-* id
-* nome
-* categoria
-* regiao
-* descricao
-
-Tabela: santuarios
-
-Armazena informações sobre os santuários, contendo:
-
-* id
-* nome
-* regiao
-* concluido
-
-3. Cadastro de itens
-
-Foram cadastrados 10 itens do jogo, organizados em categorias como equipamentos, materiais e monstros.
-
-4. Cadastro de santuários
-
-Foram cadastrados 4 santuários da região de Great Plateau, utilizando os campos nome, região e situação de conclusão.
-
-5. Consultas SQL
-
-Foram realizadas consultas utilizando:
-
-* SELECT: selecionar informações das tabelas.
-* WHERE: filtrar registros conforme uma condição.
-* executemany(): inserir vários registros de uma vez.
-* COUNT(*): contar a quantidade de registros que atendem a uma condição.
-
-Também foi realizada uma consulta para identificar os santuários concluídos.
-
-Resultado
-
-O banco de dados foi criado e recebeu os registros de itens e santuários.
-
-As consultas permitiram visualizar os monstros cadastrados e identificar os santuários marcados como concluídos.
-
-Conclusão
-
-A missão permitiu praticar os fundamentos de integração entre Python e SQLite, compreendendo como criar e organizar tabelas, inserir informações e realizar consultas SQL.
-
-O projeto também reforçou o uso de operações básicas de banco de dados em uma aplicação prática.
+> *“Toda grande jornada começa com o primeiro passo.”*  
+> Projeto desenvolvido como parte da minha jornada de aprendizado em programação.
