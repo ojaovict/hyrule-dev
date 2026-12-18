@@ -1,0 +1,6 @@
+.menu{
+    display: flex;
+    gap: 100px; background-color: #1e293b; /* Fundo da barra de navegação */
+    padding: 15px;
+
+}
