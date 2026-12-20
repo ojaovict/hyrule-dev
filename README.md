@@ -92,3 +92,186 @@ hyrule-dev/
 
 > *“Toda grande jornada começa com o primeiro passo.”*  
 > Projeto desenvolvido como parte da minha jornada de aprendizado em programação.
+🗼 Missão 3: A Torre Sheikah — HTML e CSS
+
+📖 Sobre a missão
+
+Nesta missão, o objetivo foi desenvolver a interface visual do Compêndio de Hyrule, utilizando HTML e CSS para criar uma página que pode ser acessada por um navegador.
+
+O projeto apresenta informações sobre diferentes elementos do universo de The Legend of Zelda, organizados em cartões separados por categorias.
+
+🎯 Objetivos
+
+* Compreender a estrutura básica de um documento HTML.
+* Utilizar títulos, parágrafos, imagens e divisões (div).
+* Aplicar classes e identificadores (id) para organizar os elementos.
+* Utilizar CSS para personalizar cores, bordas, espaçamentos e aparência.
+* Criar um menu de navegação com links para as categorias.
+
+🛠️ Tecnologias utilizadas
+
+* HTML5: estruturação do conteúdo da página.
+* CSS3: estilização dos cartões, cores, bordas e elementos visuais.
+
+📚 Funcionalidades desenvolvidas
+
+O Compêndio de Hyrule foi dividido em três categorias:
+
+🔴 Monstros
+
+* Hinox
+* Lynel
+* Guardian Stalker
+
+🟢 Materiais
+
+* Hearty Durian
+* Silent Princess
+
+🔵 Armas
+
+* Master Sword
+* Savage Lynel Sword
+
+Cada cartão apresenta informações específicas, como nome, categoria, características, efeitos ou poder de ataque, além de imagens ilustrativas.
+
+🎨 Personalização visual
+
+Foi desenvolvido um visual inspirado na tecnologia Sheikah, utilizando:
+
+* Fundo azul-escuro (#0b1d2a).
+* Cartões com fundo azul (#112636).
+* Texto em tons claros para facilitar a leitura.
+* Bordas de cores diferentes para identificar cada categoria.
+* Cantos arredondados e espaçamentos entre os cartões.
+
+🧭 Menu de navegação
+
+Foi criado um menu com três links:
+
+* Monstros
+* Materiais
+* Armas
+
+Os links permitem navegar pelas respectivas seções do compêndio.
+
+📂 Estrutura do projeto
+
+Missao-3/
+│
+├── index.html
+├── style.css
+├── Hinox.png
+├── Lynel.png
+├── Guardian Stalker.png
+├── Hearty Durian.png
+├── Silent Princess.png
+├── Master Sword.png
+└── Savage Lynel Sword.png
+
+🧠 Aprendizados
+
+Durante esta missão, pratiquei a criação de páginas HTML, a organização de conteúdo por categorias e a utilização de CSS para personalizar elementos visuais.
+
+Também aprendi a utilizar classes para aplicar estilos diferentes aos cartões e identificadores para criar pontos de navegação dentro da página.
+
+✅ Resultado
+
+O resultado foi a criação de uma página web temática do Compêndio de Hyrule, contendo sete cartões informativos, três categorias distintas e um menu de navegação.
+
+Missão 3 concluída: a estrutura visual do Compêndio de Hyrule foi desenvolvida com HTML e CSS.
+🏛️ Missão 4: Os Santuários — Criando uma API
+
+📖 Sobre a missão
+
+Nesta missão, o objetivo foi desenvolver uma API (Interface de Programação de Aplicações) para o Compêndio de Hyrule, permitindo que outros programas solicitem informações armazenadas no banco de dados e recebam respostas no formato JSON.
+
+A aplicação foi desenvolvida utilizando Python, Flask e SQLite, conectando a API ao banco de dados criado na Missão 2.
+
+🎯 Objetivos
+
+* Compreender o funcionamento de uma API.
+* Aprender o conceito de servidor, rota e endpoint.
+* Criar rotas para consultar informações do banco de dados.
+* Trabalhar com requisições GET.
+* Retornar dados no formato JSON.
+* Utilizar códigos de status HTTP, como 200 e 404.
+* Conectar o Flask ao banco de dados SQLite.
+
+🛠️ Tecnologias utilizadas
+
+* Python: linguagem utilizada no desenvolvimento da aplicação.
+* Flask: framework utilizado para criar o servidor e as rotas da API.
+* SQLite: banco de dados utilizado para armazenar as informações do Compêndio de Hyrule.
+* JSON: formato utilizado para retornar os dados solicitados.
+
+⚙️ Funcionalidades desenvolvidas
+
+A API possui três endpoints principais:
+
+1. Listar todos os itens
+
+Rota: /api/itens
+
+Retorna todos os itens cadastrados na tabela itens do banco de dados.
+
+2. Filtrar itens por categoria
+
+Rota: /api/itens/<categoria>
+
+Permite consultar os itens de uma categoria específica, utilizando o nome da categoria como parâmetro.
+
+3. Buscar item por ID
+
+Rota: /api/item/<item_id>
+
+Permite buscar um único item pelo seu identificador (ID).
+
+Caso o item não exista, a API retorna uma mensagem de erro em JSON acompanhada do código HTTP 404.
+
+🧠 Conceitos aplicados
+
+* API: permite a comunicação entre diferentes programas.
+* Servidor: recebe e processa as requisições.
+* Rota: endereço utilizado para acessar uma funcionalidade.
+* Endpoint: ponto de acesso específico da API.
+* GET: método HTTP utilizado para solicitar informações.
+* JSON: formato de representação e transmissão dos dados.
+* Status 200: indica que a requisição foi realizada com sucesso.
+* Status 404: indica que o recurso solicitado não foi encontrado.
+
+🔍 Organização do código
+
+Foi criada a função consultar(), responsável por:
+
+1. Estabelecer conexão com o banco de dados SQLite.
+2. Executar comandos SQL.
+3. Converter os resultados em dicionários Python.
+4. Fechar a conexão com o banco de dados.
+5. Retornar os dados para as rotas da API.
+
+Também foi utilizada a biblioteca jsonify do Flask para transformar os resultados em respostas JSON.
+
+🧪 Testes da API
+
+Os endpoints podem ser testados pelo navegador ou por ferramentas de requisições HTTP.
+
+Endpoint	Resultado esperado
+/api/itens	Lista todos os itens
+/api/itens/Monstros	Lista os itens da categoria Monstros
+/api/item/1	Retorna o item com ID 1
+/api/item/999	Retorna erro 404 se o item não existir
+
+🧠 Aprendizados
+
+Durante esta missão, pratiquei a criação de uma API utilizando Flask e aprendi como conectar uma aplicação Python a um banco de dados SQLite.
+
+Também compreendi como funcionam as rotas, os endpoints, as requisições GET e as respostas JSON.
+
+Além disso, desenvolvi mecanismos de consulta por categoria e por identificador, incluindo o tratamento de erros quando um item não é encontrado.
+
+✅ Resultado
+
+O resultado foi uma API funcional para o Compêndio de Hyrule, capaz de listar todos os itens, filtrar registros por categoria e consultar itens individualmente pelo ID.
+
+Missão 4 concluída: o Compêndio de Hyrule agora possui uma API para disponibilizar seus dados em JSON.

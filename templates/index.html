@@ -40,9 +40,27 @@
     </style>
 </head>
 <body>
-    <h1>Compêndio de Hyrule</h1>
+<h1>Compêndio de Hyrule</h1>
+<div id="compendio"></div>
 
-    <nav class="menu">
+<script>
+  fetch("/api/itens")
+    .then(resposta => resposta.json())
+    .then(itens => {
+      const area = document.getElementById("compendio");
+      itens.forEach(item => {
+        area.innerHTML += `
+          <div class="card">
+            <h2>${item.nome}</h2>
+            <p>${item.descricao}</p>
+          </div>`;
+      });
+    });
+</script>
+
+
+
+    <!--<nav class="menu">
         <a href="/monstros" class="link_monstros">Monstros</a>
         <a href="#materiais" class="link-materiais">Materiais</a>
         <a href="#armas" class="link-armas">Armas</a>
@@ -72,7 +90,7 @@
         <p><strong>Resumo:</strong> Arma ancestral Sheikah de seis pernas capaz de disparar lasers devastadores; cortar suas pernas reduz sua mobilidade.</p>
     </div>
 
-    <!-- Seção Materiais (note o id="materiais" no primeiro card) -->
+     Seção Materiais (note o id="materiais" no primeiro card) 
     <div id="materiais" class="card materiais">
         <img src="Hearty Durian.png" alt="Hearty Durian">
         <h2>Hearty Durian</h2>
@@ -104,6 +122,6 @@
         <p><strong>Poder de Ataque:</strong> 58</p>
         <p><strong>Categoria:</strong> Armas</p>
         <p><strong>Resumo:</strong> Espada pesada e brutal forjada pelos Lynels mais poderosos, capaz de cortar armaduras com facilidade.</p>
-    </div>
+    </div>-->
 </body>
 </html>
