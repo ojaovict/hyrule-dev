@@ -1,9 +1,5 @@
 # 🗡️ Hyrule Dev — Jornada de Programação
 
-![Versão](https://shields.io)
-![Python](https://shields.io)
-![Flask](https://shields.io)
-![SQLite](https://shields.io)
 
 ## 📖 Sobre o projeto
 
