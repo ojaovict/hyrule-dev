@@ -1,271 +1,161 @@
-🗡️ Hyrule Dev — Jornada de Programação
+# 🗡️ Hyrule Dev — Jornada de Programação
 
-Versão atual: v0.5 — A Batalha Contra Ganon
+![Versão](https://shields.io)
+![Python](https://shields.io)
+![Flask](https://shields.io)
+![SQLite](https://shields.io)
 
-📖 Sobre o projeto
+## 📖 Sobre o projeto
 
-O Hyrule Dev é um projeto de aprendizado de programação inspirado no universo de The Legend of Zelda.
+O **Hyrule Dev** é um projeto de aprendizado de programação inspirado no universo de *The Legend of Zelda: Breath of the Wild*. O objetivo é desenvolver habilidades técnicas por meio de missões práticas, evoluindo desde os fundamentos de Python até a criação de uma aplicação web completa com banco de dados, API própria e integração com serviços externos.
 
-O objetivo é desenvolver habilidades de programação por meio de missões práticas, evoluindo dos fundamentos de Python até a criação de aplicações web com banco de dados, APIs e integração entre diferentes tecnologias.
+---
 
-⸻
+## ⚔️ Missões
 
-⚔️ Missões
-
-🏕️ Missão 1 — O Grande Planalto (Python)
-
+### 🏕️ Missão 1 — O Grande Planalto (Python)
 Desenvolvimento de um sistema em Python para representar o personagem Link, gerenciar seu inventário, recuperar corações e preparar receitas.
 
-Conceitos estudados
+* **Conceitos estudados:** Variáveis e tipos de dados, listas, tuplas, dicionários, estruturas condicionais (`if`/`else`), funções (`def`), entrada/saída de dados e manipulação de inventário.
+* **Funcionalidades:**
+  * Cadastro das informações de Link e gerenciamento de inventário.
+  * Consumo de alimentos para recuperação de corações.
+  * Verificação de itens disponíveis e combinação de ingredientes para receitas (incluindo identificação de receitas desconhecidas).
 
-* Variáveis e tipos de dados.
-* Listas, tuplas e dicionários.
-* Estruturas condicionais (if e else).
-* Funções (def).
-* Entrada e saída de dados.
-* Manipulação de inventário.
+---
 
-Funcionalidades
+### 🗄️ Missão 2 — Compêndio Sheikah (SQLite)
+Criação de um banco de dados relacional utilizando SQLite e Python para armazenar informações sobre itens e santuários de Hyrule (`compendio.db`).
 
-* Cadastro das informações de Link.
-* Gerenciamento do inventário.
-* Consumo de alimentos para recuperar corações.
-* Verificação de itens disponíveis.
-* Combinação de ingredientes para preparar receitas.
-* Identificação de combinações desconhecidas.
+* **Conceitos estudados:** Conexão com `sqlite3`, `CREATE TABLE`, `INSERT`, `executemany()`, `SELECT`, `WHERE` e `COUNT`.
 
-⸻
+#### Estrutura do banco de dados (`compendio.db`)
 
-🗄️ Missão 2 — Compêndio Sheikah (SQLite)
+| Tabela | Descrição |
+| :--- | :--- |
+| `itens` | Armazena nome, categoria, região e descrição dos itens. |
+| `santuarios` | Armazena nome, região e estado de conclusão dos santuários. |
 
-Desenvolvimento de um banco de dados utilizando SQLite e Python para armazenar informações sobre itens e santuários de Hyrule.
+---
 
-Conceitos estudados
+### 🗼 Missão 3 — A Torre Sheikah (HTML5 e CSS3)
+Desenvolvimento da interface visual do **Compêndio de Hyrule**, organizando os elementos do jogo em cartões estilizados por categoria.
 
-* Conexão com banco de dados (sqlite3).
-* Criação de tabelas (CREATE TABLE).
-* Inserção de registros (INSERT).
-* Inserção em lote (executemany()).
-* Consulta de dados (SELECT).
-* Filtragem de registros (WHERE).
-* Contagem de registros (COUNT).
+* **Conceitos estudados:** Estrutura semântica HTML5, estilização com CSS3, seletores (`class` e `id`), manipulação de imagens, menu de navegação e links âncora.
+* **Funcionalidades:** Exibição de monstros, materiais e armas em cartões informativos com identidade visual inspirada na tecnologia Sheikah.
 
-Estrutura do banco de dados
+---
 
-Tabela	Descrição
-itens	Armazena nome, categoria, região e descrição dos itens.
-santuarios	Armazena nome, região e estado de conclusão dos santuários.
+### 🏛️ Missão 4 — Os Santuários (API com Flask)
+Criação de uma API REST com Flask conectando o banco de dados SQLite a um servidor Python para disponibilizar dados no formato JSON.
 
-Banco de dados: compendio.db
+* **Conceitos estudados:** Arquitetura de APIs REST, rotas e endpoints, requisições HTTP (`GET`), respostas JSON (`jsonify`), `sqlite3.Row` e códigos de status HTTP.
 
-⸻
+#### Endpoints disponíveis
 
-🗼 Missão 3 — A Torre Sheikah (HTML5 e CSS3)
+| Método | Endpoint | Descrição |
+| :--- | :--- | :--- |
+| `GET` | `/api/itens` | Lista todos os itens cadastrados no banco. |
+| `GET` | `/api/itens/<categoria>` | Filtra os itens por categoria específica. |
 
-Desenvolvimento da interface visual do Compêndio de Hyrule, apresentando elementos do jogo organizados em cartões por categoria.
+---
 
-Conceitos estudados
+### 🐉 Missão 5 — A Batalha Contra Ganon (Juntando Tudo)
+Integração completa das tecnologias das missões anteriores, transformando o Compêndio de Hyrule em uma aplicação web dinâmica alimentada por dados locais e externos.
 
-* Estrutura HTML5.
-* Estilização com CSS3.
-* Classes e identificadores (class e id).
-* Imagens e elementos HTML.
-* Menu de navegação.
-* Links âncora.
-* Organização de conteúdo.
+#### 🎯 Objetivos
+* Conectar o front-end à API Flask e carregar os cartões dinamicamente via JavaScript (`fetch()`).
+* Consumir dados reais de uma API pública de Zelda com Python e persistir no SQLite.
 
-Funcionalidades
+#### Parte A — Integração do front-end com a API
+O arquivo `index.html` foi movido para `templates/` e passou a ser servido pelo Flask via `render_template()`. No navegador, um script JavaScript consome `/api/itens` e monta os cartões na tela automaticamente.
+* **Conceitos aplicados:** `render_template()`, `fetch()`, `response.json()`, `forEach()`, `document.getElementById()` e `innerHTML`.
 
-* Exibição de monstros, materiais e armas.
-* Cartões informativos com imagens e descrições.
-* Navegação entre categorias.
-* Identidade visual inspirada na tecnologia Sheikah.
+#### Parte B — Integração com a Hyrule Compendium API
+Utilização da biblioteca `requests` para consultar a **Hyrule Compendium API** (API pública comunitária) e salvar os registros no SQLite.
+* **Elementos consultados:** *White-Maned Lynel*, *Guardian Stalker*, *Hearty Durian*, *Silent Princess* e *Master Sword*.
+* **Conceitos aplicados:** `requests.get()`, validação com `status_code`, parsing com `.json()`, extração de dicionários e persistência no SQLite.
 
-⸻
+> **🧠 Aprendizados:** Integração ponta a ponta entre front-end, back-end e banco de dados, além do consumo e tratamento de APIs externas em Python.
+>
+> **🏆 Resultado:** O Compêndio evoluiu de uma página estática para uma aplicação web dinâmica, eliminando a necessidade de escrever cartões manualmente no HTML.
 
-🏛️ Missão 4 — Os Santuários (API com Flask)
+---
 
-Criação de uma API REST utilizando Flask, conectando o banco de dados SQLite a um servidor Python.
+## 💻 Tecnologias utilizadas
 
-O objetivo é permitir que outros programas solicitem informações armazenadas no banco de dados e recebam respostas no formato JSON.
+| Tecnologia | Aplicação |
+| :--- | :--- |
+| **Python 3** | Lógica do sistema e scripts de integração |
+| **SQLite** | Banco de dados relacional |
+| **Flask** | Servidor web e API REST |
+| **HTML5 & CSS3** | Estrutura e estilização da interface |
+| **JavaScript** | Consumo da API e renderização dinâmica (`fetch`) |
+| **Requests** | Requisições HTTP para API externa |
+| **JSON** | Formato de troca de dados |
+| **Git & GitHub** | Controle de versão e hospedagem |
 
-Conceitos estudados
+---
 
-* Funcionamento de APIs.
-* Servidores, rotas e endpoints.
-* Requisições HTTP (GET).
-* Respostas JSON (jsonify).
-* Integração entre Flask e SQLite.
-* Utilização de sqlite3.Row.
-* Códigos de status HTTP.
+## ▶️ Como executar o projeto
 
-Endpoints
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/ojaovict/hyrule-dev.git
+   cd hyrule-dev
+   ```
 
-Método	Endpoint	Descrição
-GET	/api/itens	Lista todos os itens cadastrados.
-GET	/api/itens/<categoria>	Filtra os itens por categoria.
+2. **Instale as dependências:**
+   ```bash
+   pip install flask requests
+   ```
 
-⸻
+3. **Prepare o banco de dados e importe os itens da API:**
+   ```bash
+   python criar_banco.py
+   python importar_api.py
+   ```
 
-🐉 Missão 5 — A Batalha Contra Ganon (Juntando Tudo)
+4. **Inicie o servidor Flask:**
+   ```bash
+   python app.py
+   ```
 
-Integração das tecnologias desenvolvidas nas missões anteriores, transformando o Compêndio de Hyrule em uma aplicação web dinâmica.
+5. **Acesse no navegador:**
+   * **Interface Web:** `http://127.0.0.1:5000/`
+   * **Endpoint JSON:** `http://127.0.0.1:5000/api/itens`
 
-O objetivo é conectar o front-end à API Flask, permitindo que os dados cadastrados no banco sejam exibidos automaticamente na página, além de enriquecer o banco utilizando uma API pública de Zelda.
+---
 
-🎯 Objetivos
+## 📂 Estrutura do projeto
 
-* Integrar o front-end com a API Flask.
-* Carregar informações automaticamente utilizando JavaScript.
-* Utilizar fetch() para realizar requisições HTTP.
-* Trabalhar com templates do Flask.
-* Consumir uma API externa utilizando Python.
-* Utilizar a biblioteca requests.
-* Armazenar informações externas no SQLite.
-
-Parte A — Integração do front-end com a API
-
-A página HTML passou a ser carregada pelo Flask utilizando a função render_template().
-
-O arquivo index.html foi transferido para a pasta templates/, permitindo que o servidor disponibilize a página pela rota inicial /.
-
-Também foi utilizado JavaScript com fetch() para consultar automaticamente o endpoint /api/itens.
-
-Os dados recebidos em JSON são percorridos com forEach() e apresentados dinamicamente na página por meio de cartões.
-
-Principais conceitos aplicados:
-
-* render_template() — carregamento de páginas HTML.
-* fetch() — consumo da API.
-* response.json() — conversão da resposta em JSON.
-* forEach() — iteração sobre os registros.
-* document.getElementById() — acesso aos elementos HTML.
-* innerHTML — inserção dinâmica de conteúdo.
-
-Parte B — Integração com a Hyrule Compendium API
-
-Utilização da Hyrule Compendium API, uma API pública comunitária que disponibiliza informações sobre elementos do universo de Zelda.
-
-A biblioteca requests foi utilizada para realizar requisições HTTP e obter informações externas.
-
-Elementos consultados:
-
-* White-Maned Lynel.
-* Guardian Stalker.
-* Hearty Durian.
-* Silent Princess.
-* Master Sword.
-
-As informações recebidas foram processadas em Python e armazenadas no banco de dados SQLite.
-
-Principais conceitos aplicados:
-
-* Consumo de APIs externas.
-* Requisições HTTP com requests.get().
-* Verificação de respostas com status_code.
-* Conversão de respostas com .json().
-* Extração de informações de dicionários.
-* Inserção de dados no SQLite.
-* Persistência de informações externas.
-
-🧠 Aprendizados
-
-Durante esta missão, aprendi a integrar diferentes partes de uma aplicação, conectando o front-end, o back-end e o banco de dados.
-
-Também pratiquei o consumo de APIs externas, compreendendo como obter informações de outros serviços e utilizá-las dentro de um projeto próprio.
-
-🏆 Resultado
-
-O Compêndio de Hyrule evoluiu de uma página estática para uma aplicação web conectada a uma API própria e a uma fonte externa de dados.
-
-Os itens armazenados no banco de dados podem ser disponibilizados automaticamente na interface, sem a necessidade de criar manualmente cada cartão HTML.
-
-⸻
-
-💻 Tecnologias utilizadas
-
-Tecnologia	Aplicação
-Python 3	Lógica e integração do sistema
-SQLite	Armazenamento de dados
-Flask	Servidor web e API REST
-HTML5	Estrutura da interface
-CSS3	Estilização da página
-JavaScript	Integração dinâmica com a API
-Requests	Consumo de API externa
-JSON	Representação e transferência de dados
-Git e GitHub	Versionamento do projeto
-
-⸻
-
-▶️ Como executar o projeto
-
-1. Clonar o repositório
-
-git clone https://github.com/ojaovict/hyrule-dev.git
-cd hyrule-dev
-
-2. Instalar as dependências
-
-pip install flask requests
-
-3. Preparar o banco de dados
-
-Execute o script responsável pela criação do banco:
-
-python criar_banco.py
-
-4. Importar dados da API externa
-
-python importar_api.py
-
-5. Iniciar o servidor Flask
-
-python app.py
-
-6. Acessar a aplicação
-
-Abra o navegador e acesse:
-
-http://127.0.0.1:5000/
-
-Para consultar os dados diretamente pela API:
-
-http://127.0.0.1:5000/api/itens
-
-⸻
-
-📂 Estrutura do projeto
-
+```text
 hyrule-dev/
-│
 ├── static/
-│   └── style.css
-│
+│   └── style.css        # Estilização temática Sheikah
 ├── templates/
-│   └── index.html
-│
-├── app.py
-├── criar_banco.py
-├── importar_api.py
-├── compendio.db
-└── README.md
+│   └── index.html       # Página principal renderizada pelo Flask
+├── app.py               # Servidor Flask e rotas da API
+├── criar_banco.py       # Script de criação das tabelas SQLite
+├── importar_api.py      # Script de consumo da Hyrule Compendium API
+├── compendio.db         # Banco de dados SQLite
+└── README.md            # Documentação do projeto
+```
 
-⸻
+---
 
-🚀 Progresso da jornada
+## 🚀 Progresso da jornada
 
-* [x]	Missão 1: Fundamentos de Python.
-* [x]	Missão 2: Banco de dados com SQLite.
-* [x]	Missão 3: Interface visual com HTML5 e CSS3.
-* [x]	Missão 4: Criação de API REST com Flask.
-* [x]	Missão 5: Integração do front-end, API própria e API externa.
+- [x] **Missão 1:** Fundamentos de Python
+- [x] **Missão 2:** Banco de dados com SQLite
+- [x] **Missão 3:** Interface visual com HTML5 e CSS3
+- [x] **Missão 4:** Criação de API REST com Flask
+- [x] **Missão 5:** Integração do front-end, API própria e API externa
 
-⸻
+---
 
-🗡️ Considerações finais
+## 🗡️ Considerações finais
 
-O Hyrule Dev representa minha evolução no aprendizado de programação, colocando em prática conceitos de lógica, banco de dados, desenvolvimento web e integração de sistemas.
+O **Hyrule Dev** representa minha evolução no aprendizado de programação, unindo lógica, banco de dados, desenvolvimento web e integração de sistemas em um projeto prático.
 
-Cada missão representa uma nova etapa na construção de conhecimentos e no desenvolvimento de habilidades como programador.
-
-A jornada continua. Que a Triforce esteja com você! 🟡
+*A jornada continua. Que a Triforce esteja com você!* 🟡
